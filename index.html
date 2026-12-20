@@ -3,738 +3,505 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101c2c">
-<title>BAF | Command Portal</title>
-
+<title>BAF | Headquarters Portal</title>
 <style>
-:root {
-  --navy:#101c2c;
-  --navy2:#192b40;
-  --navy3:#243b54;
-  --red:#a52b35;
-  --gold:#c7a45b;
-  --white:#f4f3ef;
-  --muted:#aab6c3;
-  --line:#35475b;
-  --green:#668e75;
+:root{--navy:#101c2c;--navy2:#1b2d43;--red:#9f2935;--gold:#c7a45b;--paper:#edf0f3;--white:#fff;--muted:#aab6c3;--line:#d8dee5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font-family:Arial,sans-serif;color:#263548}
+button,input,select,textarea{font:inherit}
+.topbar{background:var(--navy);color:white;padding:16px 20px;border-bottom:4px solid var(--gold);display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:12px}
+.crest{width:44px;height:44px;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:bold}
+.brand h1{font: bold 17px Georgia;margin:0;letter-spacing:1px}
+.brand p{font-size:9px;letter-spacing:2px;color:#cbd4df;margin:5px 0}
+.topright{text-align:right;font-size:10px;color:#e8d5a8}
+.layout{display:flex;min-height:calc(100vh - 75px)}
+.sidebar{background:var(--navy);width:230px;padding:18px 12px;flex-shrink:0;color:white}
+.sidehead{font-size:10px;letter-spacing:2px;color:var(--gold);padding:14px 9px 7px}
+.nav{display:block;width:100%;text-align:left;background:transparent;color:#dce3eb;border:0;padding:12px;border-radius:3px;cursor:pointer;font-size:12px;margin:2px 0}
+.nav:hover,.nav.active{background:var(--navy2);border-left:3px solid var(--gold);color:white}
+.content{flex:1;min-width:0;padding:22px}
+.mobile{display:none;background:var(--red);color:white;border:0;padding:10px;margin-bottom:12px}
+.card{background:white;border:1px solid var(--line);padding:17px;border-radius:4px;margin:0 0 15px;box-shadow:0 2px 6px #15273a0c}
+.card h3{font: bold 17px Georgia;color:var(--navy);margin:0 0 13px}
+.heading{border-bottom:1px solid #cbd2da;margin-bottom:20px;padding-bottom:15px}
+.eyebrow{color:var(--red);font-size:10px;letter-spacing:2px;font-weight:bold}
+.heading h2{font:27px Georgia;color:var(--navy);margin:7px 0}
+.heading p,.muted{font-size:12px;color:#728092}
+.banner{background:var(--navy);color:white;padding:22px;border-left:5px solid var(--gold);margin-bottom:17px}
+.banner h2{font:24px Georgia;color:#e7cb8d;margin:0 0 8px}
+.banner p{font-size:13px;line-height:1.6;color:#d5dce5}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{font-size:25px;color:var(--navy);font-weight:bold;margin-top:9px}
+.statlabel{font-size:10px;letter-spacing:1px;color:#718094}
+.goldline{width:35px;height:3px;background:var(--gold);margin-top:12px}
+.page{display:none}.page.active{display:block}
+button.action{background:var(--navy);color:white;border:0;padding:10px 13px;border-radius:3px;cursor:pointer;font-size:12px;margin:3px}
+button.action:hover{background:#344b65}
+button.red{background:var(--red)}
+button.gold{background:#947438}
+button.green{background:#466f55}
+input,select,textarea{width:100%;padding:11px;margin:7px 0 12px;border:1px solid #ccd4dc;border-radius:3px;background:white;color:#263548}
+label{font-size:11px;font-weight:bold;color:#4a5a6d}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:490px;font-size:12px}
+th{background:var(--navy);color:white;padding:12px;text-align:left}
+td{padding:11px;border-bottom:1px solid #e0e5e9;color:#47586a;vertical-align:middle}
+.tag{display:inline-block;padding:5px 7px;border-radius:3px;background:#e8edf2;color:#34475b;font-size:10px;font-weight:bold}
+.goldtag{background:#f2ead9;color:#86652c}
+.redtag{background:#f4e3e4;color:#922b36}
+.notice{padding:13px;background:#f5f0e4;border-left:4px solid var(--gold);font-size:12px;line-height:1.6;margin:12px 0;color:#655536}
+.small{font-size:10px;color:#83909e;line-height:1.6}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.footer{text-align:center;border-top:1px solid var(--line);padding:20px;margin-top:25px;font-size:10px;color:#8793a0;line-height:1.8}
+.hidden{display:none!important}
+@media(max-width:760px){
+ .layout{display:block}.sidebar{display:none;width:100%}
+ .sidebar.open{display:block}.content{padding:13px}
+ .mobile{display:block}.grid{grid-template-columns:1fr 1fr}
+ .topright{display:none}.brand h1{font-size:14px}
+ .heading h2{font-size:23px}
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:#edf0f3;
-  color:#202d3b;
-  font-family:Arial,Helvetica,sans-serif;
-}
-
-button,input,select,textarea { font:inherit; }
-
-.topbar {
-  background:var(--navy);
-  color:white;
-  padding:17px 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:4px solid var(--gold);
-  gap:12px;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.crest {
-  width:43px;
-  height:43px;
-  border:2px solid var(--gold);
-  display:grid;
-  place-items:center;
-  color:var(--gold);
-  font-weight:bold;
-  font-size:19px;
-}
-
-.brand h1 {
-  font-family:Georgia,serif;
-  font-size:18px;
-  letter-spacing:2px;
-  margin:0;
-}
-
-.brand p {
-  font-size:9px;
-  letter-spacing:2px;
-  color:#d1d8df;
-  margin:5px 0 0;
-}
-
-.top-status {
-  font-size:10px;
-  color:#e8d5a8;
-  text-align:right;
-}
-
-.layout {
-  display:flex;
-  min-height:calc(100vh - 81px);
-}
-
-.sidebar {
-  width:235px;
-  background:var(--navy);
-  color:white;
-  padding:20px 13px;
-  flex-shrink:0;
-}
-
-.side-label {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:2px;
-  padding:13px 10px 8px;
-}
-
-.nav-btn {
-  width:100%;
-  border:0;
-  color:#dce3ea;
-  background:transparent;
-  padding:12px 11px;
-  margin:2px 0;
-  border-radius:4px;
-  text-align:left;
-  cursor:pointer;
-  font-size:13px;
-}
-
-.nav-btn:hover,
-.nav-btn.active {
-  background:var(--navy3);
-  color:white;
-  border-left:3px solid var(--gold);
-}
-
-.sidebar-footer {
-  margin-top:30px;
-  padding:14px 10px;
-  border-top:1px solid var(--line);
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.6;
-}
-
-.content {
-  flex:1;
-  min-width:0;
-  padding:27px;
-}
-
-.page-heading {
-  border-bottom:1px solid #cdd3d9;
-  padding-bottom:17px;
-  margin-bottom:22px;
-}
-
-.eyebrow {
-  color:var(--red);
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:2px;
-}
-
-.page-heading h2 {
-  font-family:Georgia,serif;
-  font-size:27px;
-  color:var(--navy);
-  margin:7px 0;
-}
-
-.page-heading p {
-  font-size:13px;
-  color:#687687;
-  margin:0;
-}
-
-.banner {
-  background:var(--navy);
-  color:white;
-  padding:22px;
-  border-left:5px solid var(--gold);
-  margin-bottom:20px;
-}
-
-.banner h2 {
-  color:#e7cb8d;
-  font-family:Georgia,serif;
-  margin:0 0 8px;
-}
-
-.banner p {
-  color:#d3dbe4;
-  font-size:13px;
-  line-height:1.6;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-}
-
-.card {
-  background:white;
-  border:1px solid #d9dee3;
-  border-radius:5px;
-  padding:18px;
-  margin-bottom:15px;
-  box-shadow:0 2px 7px #182b4010;
-}
-
-.card h3 {
-  color:var(--navy);
-  font-family:Georgia,serif;
-  margin:0 0 12px;
-  font-size:17px;
-}
-
-.card p {
-  font-size:13px;
-  color:#637080;
-  line-height:1.6;
-}
-
-.stat-label {
-  color:#687687;
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-}
-
-.stat-value {
-  color:var(--navy);
-  font-size:26px;
-  font-weight:bold;
-  margin-top:9px;
-}
-
-.gold-line {
-  width:38px;
-  height:3px;
-  background:var(--gold);
-  margin-top:12px;
-}
-
-.section-title {
-  color:var(--navy);
-  font-family:Georgia,serif;
-  border-bottom:1px solid #d5dbe0;
-  padding-bottom:9px;
-  margin:25px 0 15px;
-}
-
-.btn {
-  border:0;
-  background:var(--navy);
-  color:white;
-  padding:11px 15px;
-  border-radius:3px;
-  cursor:pointer;
-  font-size:12px;
-  margin:4px 3px 4px 0;
-}
-
-.btn:hover { background:var(--navy3); }
-
-.btn-red { background:var(--red); }
-.btn-gold { background:#a48343; }
-
-input,select,textarea {
-  display:block;
-  width:100%;
-  padding:12px;
-  margin:8px 0 13px;
-  border:1px solid #ccd3db;
-  background:#fff;
-  border-radius:3px;
-  color:#202d3b;
-}
-
-label {
-  font-size:12px;
-  color:#405064;
-  font-weight:bold;
-}
-
-ul {
-  padding-left:20px;
-  color:#566578;
-  font-size:13px;
-  line-height:1.9;
-}
-
-.table-wrap { overflow-x:auto; }
-
-table {
-  width:100%;
-  border-collapse:collapse;
-  font-size:12px;
-  min-width:440px;
-}
-
-th {
-  background:var(--navy);
-  color:white;
-  text-align:left;
-  padding:12px;
-}
-
-td {
-  border-bottom:1px solid #e0e4e8;
-  padding:12px;
-  color:#47586b;
-}
-
-.tag {
-  display:inline-block;
-  padding:5px 8px;
-  background:#e9edf1;
-  color:var(--navy);
-  font-size:10px;
-  border-radius:3px;
-  font-weight:bold;
-}
-
-.tag-gold {
-  background:#f3ead7;
-  color:#85662f;
-}
-
-.tag-red {
-  background:#f5e3e4;
-  color:#942a35;
-}
-
-.notice {
-  background:#f5f0e4;
-  border-left:4px solid var(--gold);
-  padding:13px;
-  font-size:12px;
-  color:#655536;
-  line-height:1.6;
-  margin:15px 0;
-}
-
-.page { display:none; }
-.page.active { display:block; }
-
-.footer {
-  margin-top:35px;
-  padding-top:16px;
-  border-top:1px solid #cdd3d9;
-  color:#85909c;
-  font-size:10px;
-  line-height:1.8;
-  text-align:center;
-}
-
-.mobile-menu {
-  display:none;
-  background:var(--red);
-  color:white;
-  border:0;
-  padding:9px 13px;
-  border-radius:3px;
-}
-
-@media(max-width:750px) {
-  .layout { display:block; }
-  .sidebar {
-    display:none;
-    width:100%;
-  }
-  .sidebar.open { display:block; }
-  .content { padding:17px; }
-  .grid { grid-template-columns:1fr 1fr; }
-  .mobile-menu { display:block; }
-  .topbar { padding:13px; }
-  .brand h1 { font-size:15px; }
-  .brand p { font-size:8px; }
-  .top-status { display:none; }
-  .page-heading h2 { font-size:23px; }
-}
-
-@media(max-width:420px) {
-  .grid { grid-template-columns:1fr; }
-}
+@media(max-width:430px){.grid,.formgrid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
 <header class="topbar">
-  <div class="brand">
-    <div class="crest">BAF</div>
-    <div>
-      <h1>BRITISH ARMED FORCES</h1>
-      <p>COMMAND & PERSONNEL ADMINISTRATION</p>
-    </div>
+ <div class="brand">
+  <div class="crest">BAF</div>
+  <div>
+   <h1>BRITISH ARMED FORCES</h1>
+   <p>HEADQUARTERS & PERSONNEL ADMINISTRATION</p>
   </div>
-  <div class="top-status">
-    COMMAND PORTAL<br>COMMUNITY DEMONSTRATION
-  </div>
+ </div>
+ <div class="topright">COMMAND PORTAL<br>PHASE III — DEMONSTRATION</div>
 </header>
 
 <div class="layout">
-
 <aside class="sidebar" id="sidebar">
-  <div class="side-label">MAIN OFFICE</div>
-  <button class="nav-btn active" onclick="navigate('overview',this)">▣ &nbsp; Overview</button>
-  <button class="nav-btn" onclick="navigate('profile',this)">♙ &nbsp; Personnel Profile</button>
-  <button class="nav-btn" onclick="navigate('training',this)">▤ &nbsp; Training Records</button>
-  <button class="nav-btn" onclick="navigate('attendance',this)">◷ &nbsp; Attendance</button>
-
-  <div class="side-label">ADMINISTRATION</div>
-  <button class="nav-btn" onclick="navigate('documents',this)">▣ &nbsp; BAFMA & Documents</button>
-  <button class="nav-btn" onclick="navigate('announcements',this)">▤ &nbsp; Announcements</button>
-
-  <div class="side-label">COMMAND OFFICE</div>
-  <button class="nav-btn" onclick="navigate('personnel',this)">♧ &nbsp; Personnel Roster</button>
-  <button class="nav-btn" onclick="navigate('applications',this)">▧ &nbsp; Applications</button>
-  <button class="nav-btn" onclick="navigate('reports',this)">▤ &nbsp; Reports</button>
-
-  <div class="sidebar-footer">
-    BRITISH ARMED FORCES<br>
-    Personnel Administration<br><br>
-    Version 2.0 — Demo
-  </div>
+ <div class="sidehead">HEADQUARTERS</div>
+ <button class="nav active" data-page="overview">▣ Overview</button>
+ <button class="nav" data-page="profile">♙ My Profile</button>
+ <button class="nav" data-page="training">▤ Training Records</button>
+ <button class="nav" data-page="attendance">◷ Attendance</button>
+ <div class="sidehead">ADMINISTRATION</div>
+ <button class="nav" data-page="documents">▣ BAFMA & Documents</button>
+ <button class="nav" data-page="announcements">▤ Announcements</button>
+ <div class="sidehead command-only">COMMAND OFFICE</div>
+ <button class="nav command-only" data-page="personnel">♧ Personnel Roster</button>
+ <button class="nav command-only" data-page="applications">▧ Recruitment</button>
+ <button class="nav command-only" data-page="promotions">★ Promotion Office</button>
+ <button class="nav command-only" data-page="trainingadmin">▤ Training Wing</button>
+ <button class="nav command-only" data-page="attendanceadmin">◷ Attendance Office</button>
+ <button class="nav command-only" data-page="reports">▥ Reports</button>
+ <div class="sidehead">ACCESS</div>
+ <button class="nav" data-page="access">▣ Access Information</button>
 </aside>
 
 <main class="content">
-
-<button class="mobile-menu" onclick="toggleMenu()">☰ MENU</button>
+<button class="mobile" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ MENU</button>
 
 <div class="card">
-  <label>DEMO ACCESS SELECTOR</label>
-  <select id="role" onchange="changeRole()">
-    <option value="public">Public Visitor</option>
-    <option value="member">Cs — Cadetral</option>
-    <option value="nco">Non-Commissioned Officer</option>
-    <option value="officer">Commissioned Officer</option>
-    <option value="command">General Staff / Supreme Command</option>
-  </select>
-  <p style="font-size:10px">Demonstration only. This selector does not verify Discord roles or provide secure access.</p>
+ <label>DEMO ROLE SELECTOR</label>
+ <select id="role" onchange="setRole()">
+  <option value="public">Public Visitor</option>
+  <option value="member">Cs — Cadetral</option>
+  <option value="nco">Non-Commissioned Officer</option>
+  <option value="officer">Commissioned Officer</option>
+  <option value="command">General Staff / Supreme Command</option>
+ </select>
+ <div class="small">Simulation only. This selector is not a real login or security control.</div>
 </div>
 
+<!-- OVERVIEW -->
 <section class="page active" id="overview">
-  <div class="page-heading">
-    <div class="eyebrow">BAF HEADQUARTERS</div>
-    <h2>Command Overview</h2>
-    <p>Personnel and community administration dashboard.</p>
-  </div>
-
-  <div class="banner">
-    <h2>Duty, Honour & Service</h2>
-    <p>Welcome to the British Armed Forces Command Portal. This platform is designed for personnel administration, community coordination and training records within the BAF BRM5 community.</p>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <div class="stat-label">Personnel</div>
-      <div class="stat-value">DEMO</div>
-      <div class="gold-line"></div>
-    </div>
-    <div class="card">
-      <div class="stat-label">Training Status</div>
-      <div class="stat-value">ACTIVE</div>
-      <div class="gold-line"></div>
-    </div>
-    <div class="card">
-      <div class="stat-label">Administration</div>
-      <div class="stat-value">ONLINE</div>
-      <div class="gold-line"></div>
-    </div>
-  </div>
-
-  <h3 class="section-title">Headquarters Notice</h3>
-  <div class="notice">
-    All Cadetrals and personnel are expected to observe the BAFMA, follow community regulations and maintain professional conduct.
-  </div>
-
-  <div class="card">
-    <h3>Community Information</h3>
-    <p><b>Organisation:</b> British Armed Forces</p>
-    <p><b>Environment:</b> Roblox — Blackhawk Rescue Mission 5</p>
-    <p><b>Personnel designation:</b> Cadetral (Cs)</p>
-    <p><b>Portal status:</b> Demonstration version</p>
-  </div>
+ <div class="heading">
+  <div class="eyebrow">BAF HEADQUARTERS</div>
+  <h2>Command Overview</h2>
+  <p>Personnel, training and administrative management.</p>
+ </div>
+ <div class="banner">
+  <h2>Duty, Honour & Service</h2>
+  <p>Welcome to the British Armed Forces Command Portal. A central administration platform for the BAF BRM5 community.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="statlabel">Personnel Records</div><div class="stat" id="statPersonnel">0</div><div class="goldline"></div></div>
+  <div class="card"><div class="statlabel">Applications</div><div class="stat" id="statApplications">0</div><div class="goldline"></div></div>
+  <div class="card"><div class="statlabel">Announcements</div><div class="stat" id="statAnnouncements">0</div><div class="goldline"></div></div>
+ </div>
+ <div class="card">
+  <h3>Headquarters Notice</h3>
+  <p>All personnel are expected to uphold the BAFMA, maintain attendance and observe community standards.</p>
+  <span class="tag goldtag">Headquarters Notice</span>
+ </div>
+ <div class="card">
+  <h3>Organisation Information</h3>
+  <p><b>Organisation:</b> British Armed Forces</p>
+  <p><b>Platform:</b> Roblox — Blackhawk Rescue Mission 5</p>
+  <p><b>Recruit designation:</b> Cadetral (Cs)</p>
+  <p><b>Portal edition:</b> Phase III</p>
+ </div>
 </section>
 
+<!-- PROFILE -->
 <section class="page" id="profile">
-  <div class="page-heading">
-    <div class="eyebrow">PERSONNEL OFFICE</div>
-    <h2>Personnel Profile</h2>
-    <p>Individual service information and administrative details.</p>
-  </div>
-
-  <div class="card">
-    <h3>Personnel Record — Sample</h3>
-    <p><b>Designation:</b> Cs — Cadetral</p>
-    <p><b>Service Number:</b> DEMO-0001</p>
-    <p><b>Department:</b> General Personnel</p>
-    <p><b>Current Status:</b> <span class="tag tag-gold">Pending Assessment</span></p>
-    <p><b>Discord Account:</b> Not connected</p>
-  </div>
-  <div class="notice">Sample information only. Real personnel records require a secure database and authenticated access.</div>
+ <div class="heading"><div class="eyebrow">PERSONNEL OFFICE</div><h2>My Personnel Profile</h2><p>Member information and service record.</p></div>
+ <div class="card">
+  <h3>Demonstration Personnel Record</h3>
+  <label>Display Name</label><input id="profileName" value="Demo Cadetral">
+  <label>Service Number</label><input value="BAF-DEMO-0001" disabled>
+  <label>Current Rank</label><input value="Cadetral (Cs)" disabled>
+  <label>Department</label><input value="General Personnel" disabled>
+  <button class="action" onclick="alert('Demo profile preview. Changes are not saved to a central personnel system.')">Preview Profile</button>
+ </div>
 </section>
 
+<!-- TRAINING -->
 <section class="page" id="training">
-  <div class="page-heading">
-    <div class="eyebrow">TRAINING WING</div>
-    <h2>Training Records</h2>
-    <p>BRM5 community training and assessment administration.</p>
-  </div>
-
-  <div class="card">
-    <h3>Cadetral Training Path</h3>
-    <table>
-      <tr><th>Training Stage</th><th>Status</th></tr>
-      <tr><td>BAFMA Induction</td><td><span class="tag">Pending</span></td></tr>
-      <tr><td>Hard Examination</td><td><span class="tag">Pending</span></td></tr>
-      <tr><td>Foundation Training</td><td><span class="tag">Pending</span></td></tr>
-      <tr><td>CQB Game Session</td><td><span class="tag">Pending</span></td></tr>
-      <tr><td>CQC Game Session</td><td><span class="tag">Pending</span></td></tr>
-      <tr><td>Field Exercise</td><td><span class="tag">Pending</span></td></tr>
-      <tr><td>Final Assessment</td><td><span class="tag">Pending</span></td></tr>
-    </table>
-    <p class="small">CQB and CQC refer to fictional BRM5 gameplay sessions.</p>
-  </div>
+ <div class="heading"><div class="eyebrow">TRAINING WING</div><h2>Training Records</h2><p>BRM5 community training progression.</p></div>
+ <div class="card"><h3>Cadetral Training Path</h3><div class="tablewrap"><table>
+ <thead><tr><th>Training</th><th>Status</th></tr></thead>
+ <tbody id="memberTraining"></tbody>
+ </table></div></div>
+ <div class="notice">CQB and CQC refer exclusively to fictional BRM5 gameplay sessions.</div>
 </section>
 
+<!-- ATTENDANCE -->
 <section class="page" id="attendance">
-  <div class="page-heading">
-    <div class="eyebrow">PERSONNEL OFFICE</div>
-    <h2>Attendance Register</h2>
-    <p>Training participation and attendance administration.</p>
-  </div>
-  <div class="card">
-    <h3>Attendance Record — Example</h3>
-    <p>Candidate: Rec. Carter</p>
-    <p>Training: Basic Training</p>
-    <p>Date: 26-05-08</p>
-    <p>Status: <span class="tag tag-gold">Sample Record</span></p>
-  </div>
+ <div class="heading"><div class="eyebrow">PERSONNEL OFFICE</div><h2>My Attendance</h2><p>Personal training participation record.</p></div>
+ <div class="card"><h3>Attendance History</h3><div id="memberAttendance">No personal attendance records in this demo.</div></div>
 </section>
 
+<!-- DOCUMENTS -->
 <section class="page" id="documents">
-  <div class="page-heading">
-    <div class="eyebrow">REGULATIONS & GOVERNANCE</div>
-    <h2>BAFMA & Documents</h2>
-    <p>Community rules, standards and administrative publications.</p>
-  </div>
-  <div class="card">
-    <h3>Available Publications</h3>
-    <ul>
-      <li>British Armed Forces Member Act (BAFMA)</li>
-      <li>BAF Code of Conduct</li>
-      <li>Cadetral Handbook</li>
-      <li>Training Wing Regulations</li>
-      <li>Personnel Administration Procedures</li>
-      <li>Promotion and Assessment Guidelines</li>
-    </ul>
-    <span class="tag tag-gold">Document directory — Demo</span>
-  </div>
+ <div class="heading"><div class="eyebrow">GOVERNANCE</div><h2>BAFMA & Documents</h2><p>Community regulations and publications.</p></div>
+ <div class="card"><h3>Document Directory</h3>
+ <ul>
+  <li>British Armed Forces Member Act (BAFMA)</li>
+  <li>BAF Code of Conduct</li>
+  <li>Cadetral Handbook</li>
+  <li>Training Wing Regulations</li>
+  <li>Personnel Administration Procedures</li>
+  <li>Promotion and Assessment Guidelines</li>
+ </ul>
+ <div class="notice">Document directory preview. Add your actual document links when they are ready.</div>
+ </div>
 </section>
 
+<!-- ANNOUNCEMENTS -->
 <section class="page" id="announcements">
-  <div class="page-heading">
-    <div class="eyebrow">PUBLICATIONS OFFICE</div>
-    <h2>Announcements</h2>
-    <p>Community notices and headquarters communications.</p>
-  </div>
-  <div class="card">
-    <h3>Headquarters Notice</h3>
-    <p>Personnel are reminded to follow their assigned schedules and maintain attendance records.</p>
-    <span class="tag">Sample Announcement</span>
-  </div>
+ <div class="heading"><div class="eyebrow">PUBLICATIONS OFFICE</div><h2>Announcements</h2><p>Headquarters communications.</p></div>
+ <div id="announcementList"></div>
+ <div class="card command-only">
+  <h3>Publish Demo Announcement</h3>
+  <label>Announcement Title</label><input id="announcementTitle" placeholder="Enter title">
+  <label>Announcement Message</label><textarea id="announcementMessage" rows="4" placeholder="Write announcement"></textarea>
+  <button class="action" onclick="addAnnouncement()">Publish to Demo</button>
+ </div>
 </section>
 
+<!-- PERSONNEL -->
 <section class="page" id="personnel">
-  <div class="page-heading">
-    <div class="eyebrow">COMMAND ADMINISTRATION</div>
-    <h2>Personnel Roster</h2>
-    <p>Organisational rank and personnel structure.</p>
+ <div class="heading"><div class="eyebrow">COMMAND OFFICE</div><h2>Personnel Roster</h2><p>Manage demonstration personnel records.</p></div>
+ <div class="card">
+  <h3>Add Personnel</h3>
+  <div class="formgrid">
+   <div><label>Personnel Name</label><input id="newName" placeholder="Display name"></div>
+   <div><label>Service Number</label><input id="newNumber" placeholder="BAF-0001"></div>
   </div>
-  <div class="card">
-    <h3>BAF Rank Establishment</h3>
-    <ul>
-      <li><b>SUPREME COMMAND</b>
-        <ul>
-          <li>Supreme Commander</li>
-          <li>Commanding General</li>
-          <li>Deputy Commanding General</li>
-        </ul>
-      </li>
-      <li><b>GENERAL STAFF</b>
-        <ul>
-          <li>Chief of Staff</li>
-          <li>Director of Operations</li>
-          <li>Director of Intelligence</li>
-        </ul>
-      </li>
-      <li><b>COMMISSIONED OFFICERS</b>
-        <ul>
-          <li>General</li>
-          <li>Lieutenant General</li>
-          <li>Major General</li>
-          <li>Brigadier</li>
-          <li>Colonel</li>
-          <li>Lieutenant Colonel</li>
-          <li>Major</li>
-          <li>Captain</li>
-          <li>Lieutenant</li>
-          <li>Second Lieutenant</li>
-        </ul>
-      </li>
-      <li><b>NON-COMMISSIONED OFFICERS</b>
-        <ul>
-          <li>Regimental Sergeant Major</li>
-          <li>Colour Sergeant</li>
-          <li>Staff Sergeant</li>
-          <li>Sergeant</li>
-          <li>Corporal</li>
-          <li>Lance Corporal</li>
-        </ul>
-      </li>
-      <li><b>ENLISTED PERSONNEL</b>
-        <ul>
-          <li>Private</li>
-          <li>Recruit</li>
-        </ul>
-      </li>
-      <li><b>EXTERNAL PERSONNEL</b>
-        <ul>
-          <li>Allied Personnel</li>
-          <li>Contractors</li>
-          <li>Visitors</li>
-        </ul>
-      </li>
-    </ul>
-  </div>
+  <label>Rank</label>
+  <select id="newRank"></select>
+  <label>Department</label>
+  <select id="newDepartment"><option>General Personnel</option><option>Training Wing</option><option>General Staff</option><option>Operations</option><option>Intelligence</option></select>
+  <button class="action" onclick="addPersonnel()">Add Personnel</button>
+ </div>
+ <div class="card">
+  <h3>Personnel Directory</h3>
+  <div class="tablewrap"><table><thead><tr><th>Name</th><th>Service No.</th><th>Rank</th><th>Department</th><th>Action</th></tr></thead><tbody id="personnelTable"></tbody></table></div>
+ </div>
 </section>
 
+<!-- APPLICATIONS -->
 <section class="page" id="applications">
-  <div class="page-heading">
-    <div class="eyebrow">RECRUITMENT OFFICE</div>
-    <h2>Applications</h2>
-    <p>Cadetral recruitment administration.</p>
-  </div>
-  <div class="card">
-    <h3>Recruitment Application — Preview</h3>
-    <label>Roblox Username</label>
-    <input id="appName" placeholder="Enter username">
-    <label>Discord Username</label>
-    <input id="appDiscord" placeholder="Enter Discord username">
-    <label>Why do you wish to join BAF?</label>
-    <textarea id="appReason" rows="4" placeholder="Write your application statement"></textarea>
-    <button class="btn" onclick="previewApplication()">Preview Application</button>
-    <div id="appResult"></div>
-    <div class="notice">Demo only: this form does not transmit or save applications.</div>
-  </div>
+ <div class="heading"><div class="eyebrow">RECRUITMENT OFFICE</div><h2>Application Review</h2><p>Review and process demo recruitment applications.</p></div>
+ <div class="card">
+  <h3>New Application</h3>
+  <label>Roblox Username</label><input id="appName" placeholder="Username">
+  <label>Discord Username</label><input id="appDiscord" placeholder="Discord username">
+  <label>Reason for Joining</label><textarea id="appReason" rows="3" placeholder="Applicant statement"></textarea>
+  <button class="action" onclick="submitApplication()">Submit Demo Application</button>
+  <p class="small">This is a local demonstration, not a real recruitment service.</p>
+ </div>
+ <div class="card command-only">
+  <h3>Applications Awaiting Review</h3>
+  <div class="tablewrap"><table><thead><tr><th>Applicant</th><th>Discord</th><th>Reason</th><th>Status</th><th>Decision</th></tr></thead><tbody id="applicationTable"></tbody></table></div>
+ </div>
 </section>
 
+<!-- PROMOTIONS -->
+<section class="page" id="promotions">
+ <div class="heading"><div class="eyebrow">COMMAND OFFICE</div><h2>Promotion Office</h2><p>Record rank changes for demonstration personnel.</p></div>
+ <div class="card">
+  <h3>Record Rank Change</h3>
+  <label>Personnel</label><select id="promotionPerson"></select>
+  <label>New Rank</label><select id="promotionRank"></select>
+  <label>Reason / Authority</label><textarea id="promotionReason" rows="3" placeholder="Reason for rank change"></textarea>
+  <button class="action" onclick="promotePerson()">Record Promotion</button>
+ </div>
+ <div class="card"><h3>Promotion History</h3><div class="tablewrap"><table><thead><tr><th>Personnel</th><th>New Rank</th><th>Reason</th></tr></thead><tbody id="promotionTable"></tbody></table></div></div>
+ </section>
+
+<!-- TRAINING ADMIN -->
+<section class="page" id="trainingadmin">
+ <div class="heading"><div class="eyebrow">TRAINING WING</div><h2>Training Administration</h2><p>Update demonstration training progress.</p></div>
+ <div class="card">
+  <h3>Update Training Status</h3>
+  <label>Personnel</label><select id="trainingPerson"></select>
+  <label>Training Stage</label><select id="trainingStage">
+   <option>BAFMA Induction</option><option>Hard Examination</option><option>Foundation Training</option><option>CQB Game Session</option><option>CQC Game Session</option><option>Field Exercise</option><option>Final Assessment</option>
+  </select>
+  <label>Status</label><select id="trainingStatus"><option>Pending</option><option>In Progress</option><option>Completed</option><option>Needs Review</option></select>
+  <button class="action" onclick="updateTraining()">Update Record</button>
+ </div>
+ <div class="card"><h3>Training Register</h3><div class="tablewrap"><table><thead><tr><th>Personnel</th><th>Training</th><th>Status</th></tr></thead><tbody id="trainingTable"></tbody></table></div></div>
+</section>
+
+<!-- ATTENDANCE ADMIN -->
+<section class="page" id="attendanceadmin">
+ <div class="heading"><div class="eyebrow">PERSONNEL OFFICE</div><h2>Attendance Administration</h2><p>Record community training attendance.</p></div>
+ <div class="card">
+  <h3>New Attendance Record</h3>
+  <label>Personnel</label><select id="attendancePerson"></select>
+  <label>Training / Event</label><input id="attendanceEvent" placeholder="e.g. Basic Training">
+  <label>Attendance Status</label><select id="attendanceStatus"><option>Present</option><option>Absent</option><option>Excused</option><option>Late</option></select>
+  <button class="action" onclick="addAttendance()">Record Attendance</button>
+ </div>
+ <div class="card"><h3>Attendance Register</h3><div class="tablewrap"><table><thead><tr><th>Personnel</th><th>Event</th><th>Status</th><th>Date</th></tr></thead><tbody id="attendanceTable"></tbody></table></div></div>
+</section>
+
+<!-- REPORTS -->
 <section class="page" id="reports">
-  <div class="page-heading">
-    <div class="eyebrow">HEADQUARTERS</div>
-    <h2>Administrative Reports</h2>
-    <p>Internal reporting and administrative overview.</p>
-  </div>
-  <div class="card">
-    <h3>Report Categories</h3>
-    <ul>
-      <li>Personnel Administration</li>
-      <li>Training Wing Reports</li>
-      <li>Attendance Reports</li>
-      <li>Recruitment Reports</li>
-      <li>Command Review Reports</li>
-    </ul>
-    <div class="notice">No actual reports are stored in this demonstration.</div>
-  </div>
+ <div class="heading"><div class="eyebrow">HEADQUARTERS</div><h2>Administrative Reports</h2><p>Summary of demo administrative records.</p></div>
+ <div class="grid">
+  <div class="card"><div class="statlabel">Personnel</div><div class="stat" id="reportPersonnel">0</div></div>
+  <div class="card"><div class="statlabel">Applications</div><div class="stat" id="reportApplications">0</div></div>
+  <div class="card"><div class="statlabel">Attendance Entries</div><div class="stat" id="reportAttendance">0</div></div>
+ </div>
+ <div class="card"><h3>Reporting Categories</h3><ul><li>Personnel Administration</li><li>Training Wing Reports</li><li>Attendance Reports</li><li>Recruitment Reports</li><li>Promotion History</li></ul></div>
+ <button class="action" onclick="exportReport()">Export Demo Report (CSV)</button>
 </section>
 
-<div class="footer">
-  BRITISH ARMED FORCES — COMMAND PORTAL<br>
-  FICTIONAL ROBLOX BRM5 COMMUNITY PROJECT<br>
-  DEMONSTRATION SOFTWARE • NOT AN OFFICIAL GOVERNMENT OR MILITARY WEBSITE
-</div>
+<!-- ACCESS -->
+<section class="page" id="access">
+ <div class="heading"><div class="eyebrow">PORTAL INFORMATION</div><h2>Access & Permissions</h2><p>Demonstration access model.</p></div>
+ <div class="card"><h3>Proposed Access Structure</h3>
+ <table><tr><th>Category</th><th>Planned Access</th></tr>
+ <tr><td>Public / Visitors</td><td>Public pages</td></tr>
+ <tr><td>Cadetrals</td><td>Member dashboard</td></tr>
+ <tr><td>NCO</td><td>Member and training oversight</td></tr>
+ <tr><td>Commissioned Officers</td><td>Officer administration</td></tr>
+ <tr><td>General Staff</td><td>Full command administration</td></tr>
+ <tr><td>Supreme Command</td><td>Full command administration</td></tr></table>
+ <div class="notice">The current role selector is only a visual demo. Every page and action is publicly accessible in this static website. Never use it for confidential personnel records.</div>
+ </div>
+</section>
 
+<div class="footer">BRITISH ARMED FORCES — COMMAND PORTAL<br>FICTIONAL ROBLOX BRM5 COMMUNITY PROJECT<br>DEMONSTRATION SOFTWARE — NOT AN OFFICIAL GOVERNMENT OR MILITARY WEBSITE</div>
 </main>
 </div>
 
 <script>
-function navigate(id,button) {
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  const target=document.getElementById(id);
-  if(target) target.classList.add('active');
+const ranks=[
+"Supreme Commander","Commanding General","Deputy Commanding General",
+"Chief of Staff","Director of Operations","Director of Intelligence",
+"General","Lieutenant General","Major General","Brigadier","Colonel",
+"Lieutenant Colonel","Major","Captain","Lieutenant","Second Lieutenant",
+"Regimental Sergeant Major","Colour Sergeant","Staff Sergeant","Sergeant",
+"Corporal","Lance Corporal","Private","Recruit",
+"Allied Personnel","Contractors","Visitors"
+];
 
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  if(button) button.classList.add('active');
+const stages=["BAFMA Induction","Hard Examination","Foundation Training","CQB Game Session","CQC Game Session","Field Exercise","Final Assessment"];
 
-  document.getElementById('sidebar').classList.remove('open');
-  window.scrollTo({top:0,behavior:'smooth'});
+let people=[];
+let applications=[];
+let promotions=[];
+let training=[];
+let attendance=[];
+let announcements=[];
+
+let currentRole="public";
+
+function $(id){return document.getElementById(id)}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function init(){
+$("newRank").innerHTML=ranks.map(r=>`<option>${safe(r)}</option>`).join("");
+$("promotionRank").innerHTML=ranks.map(r=>`<option>${safe(r)}</option>`).join("");
+$("memberTraining").innerHTML=stages.map(s=>`<tr><td>${safe(s)}</td><td><span class="tag">Pending</span></td></tr>`).join("");
+render();
 }
 
-function toggleMenu() {
-  document.getElementById('sidebar').classList.toggle('open');
+function navigate(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+$(id).classList.add("active");
+document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+if(btn)btn.classList.add("active");
+$("sidebar").classList.remove("open");
+window.scrollTo(0,0);
 }
 
-function changeRole() {
-  const role=document.getElementById('role').value;
-  const buttons=document.querySelectorAll('.nav-btn');
+document.querySelectorAll(".nav").forEach(btn=>{
+btn.addEventListener("click",()=>navigate(btn.dataset.page,btn));
+});
 
-  buttons.forEach(b=>b.style.display='block');
-
-  if(role==='public') {
-    buttons.forEach((b,i)=>b.style.display=i===0||i===4||i===5?'block':'none');
-    navigate('overview',buttons[0]);
-  } else if(role==='member') {
-    buttons.forEach((b,i)=>b.style.display=i<=5?'block':'none');
-    navigate('profile',buttons[1]);
-  } else if(role==='nco'||role==='officer') {
-    buttons.forEach((b,i)=>b.style.display=i<=6?'block':'none');
-    navigate('training',buttons[2]);
-  } else {
-    navigate('overview',buttons[0]);
-  }
+function setRole(){
+currentRole=$("role").value;
+const command=currentRole==="command";
+const staff=currentRole==="nco"||currentRole==="officer"||command;
+document.querySelectorAll(".command-only").forEach(el=>{
+el.classList.toggle("hidden",!command);
+});
+document.querySelectorAll(".nav").forEach(el=>{
+const id=el.dataset.page;
+if(!id)return;
+el.classList.toggle("hidden",
+(command?false:
+staff?["personnel","applications","promotions","trainingadmin","attendanceadmin","reports"].includes(id):
+!["overview","profile","training","attendance","documents","announcements","access"].includes(id)
+));
+});
+navigate(command?"overview":"profile");
+render();
 }
 
-function previewApplication() {
-  const name=document.getElementById('appName').value.trim();
-  const discord=document.getElementById('appDiscord').value.trim();
-  const reason=document.getElementById('appReason').value.trim();
-
-  if(!name||!discord||!reason) {
-    alert('Please complete all fields for the preview.');
-    return;
-  }
-
-  document.getElementById('appResult').innerHTML=
-    '<div class="notice"><b>Application Preview</b><br>Roblox: '+
-    escapeText(name)+'<br>Discord: '+escapeText(discord)+
-    '<br>Reason: '+escapeText(reason)+
-    '<br><br>Demo preview only. Not submitted.</div>';
+function addPersonnel(){
+const name=$("newName").value.trim();
+const number=$("newNumber").value.trim();
+if(!name||!number){alert("Enter a name and service number.");return}
+if(people.some(p=>p.number.toLowerCase()===number.toLowerCase())){alert("Service number already exists.");return}
+people.push({id:Date.now(),name,number,rank:$("newRank").value,department:$("newDepartment").value});
+$("newName").value="";$("newNumber").value="";
+render();
+alert("Demo personnel record added.");
 }
 
-function escapeText(value) {
-  return value.replace(/[&<>"']/g,function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-  });
+function removePerson(id){
+if(!confirm("Remove this demo personnel record?"))return;
+people=people.filter(p=>p.id!==id);
+render();
 }
+
+function submitApplication(){
+const name=$("appName").value.trim(),discord=$("appDiscord").value.trim(),reason=$("appReason").value.trim();
+if(!name||!discord||!reason){alert("Complete all application fields.");return}
+applications.push({id:Date.now(),name,discord,reason,status:"Pending"});
+$("appName").value="";$("appDiscord").value="";$("appReason").value="";
+render();
+alert("Demo application received in this browser session.");
+}
+
+function decideApplication(id,status){
+const a=applications.find(x=>x.id===id);
+if(!a)return;
+a.status=status;
+render();
+}
+
+function promotePerson(){
+const id=Number($("promotionPerson").value);
+const p=people.find(x=>x.id===id);
+const reason=$("promotionReason").value.trim();
+if(!p){alert("Add a personnel record first.");return}
+if(!reason){alert("Enter a reason for the rank change.");return}
+p.rank=$("promotionRank").value;
+promotions.push({name:p.name,rank:p.rank,reason});
+$("promotionReason").value="";
+render();
+alert("Demo rank change recorded.");
+}
+
+function updateTraining(){
+const id=Number($("trainingPerson").value);
+const p=people.find(x=>x.id===id);
+if(!p){alert("Add personnel first.");return}
+const stage=$("trainingStage").value,status=$("trainingStatus").value;
+const old=training.find(t=>t.id===id&&t.stage===stage);
+if(old)old.status=status;
+else training.push({id,name:p.name,stage,status});
+render();
+alert("Training record updated.");
+}
+
+function addAttendance(){
+const id=Number($("attendancePerson").value);
+const p=people.find(x=>x.id===id);
+const event=$("attendanceEvent").value.trim();
+if(!p||!event){alert("Select personnel and enter an event.");return}
+attendance.push({name:p.name,event,status:$("attendanceStatus").value,date:new Date().toLocaleDateString()});
+$("attendanceEvent").value="";
+render();
+alert("Attendance record added.");
+}
+
+function addAnnouncement(){
+const title=$("announcementTitle").value.trim();
+const message=$("announcementMessage").value.trim();
+if(!title||!message){alert("Enter a title and message.");return}
+announcements.unshift({title,message,date:new Date().toLocaleDateString()});
+$("announcementTitle").value="";$("announcementMessage").value="";
+render();
+alert("Demo announcement published in this browser session.");
+}
+
+function fillSelect(id){
+$(id).innerHTML=people.map(p=>`<option value="${p.id}">${safe(p.name)} — ${safe(p.rank)}</option>`).join("");
+}
+
+function render(){
+$("statPersonnel").textContent=people.length;
+$("statApplications").textContent=applications.length;
+$("statAnnouncements").textContent=announcements.length;
+$("reportPersonnel").textContent=people.length;
+$("reportApplications").textContent=applications.length;
+$("reportAttendance").textContent=attendance.length;
+
+$("personnelTable").innerHTML=people.map(p=>`<tr>
+<td>${safe(p.name)}</td><td>${safe(p.number)}</td><td>${safe(p.rank)}</td><td>${safe(p.department)}</td>
+<td><button class="action red" onclick="removePerson(${p.id})">Remove</button></td></tr>`).join("")||'<tr><td colspan="5">No personnel records yet.</td></tr>';
+
+$("applicationTable").innerHTML=applications.map(a=>`<tr>
+<td>${safe(a.name)}</td><td>${safe(a.discord)}</td><td>${safe(a.reason)}</td><td>${safe(a.status)}</td>
+<td>${a.status==="Pending"?`<button class="action green" onclick="decideApplication(${a.id},'Accepted')">Accept</button><button class="action red" onclick="decideApplication(${a.id},'Declined')">Decline</button>`:"Reviewed"}</td></tr>`).join("")||'<tr><td colspan="5">No applications yet.</td></tr>';
+
+$("promotionTable").innerHTML=promotions.map(p=>`<tr><td>${safe(p.name)}</td><td>${safe(p.rank)}</td><td>${safe(p.reason)}</td></tr>`).join("")||'<tr><td colspan="3">No rank changes recorded.</td></tr>';
+
+$("trainingTable").innerHTML=training.map(t=>`<tr><td>${safe(t.name)}</td><td>${safe(t.stage)}</td><td>${safe(t.status)}</td></tr>`).join("")||'<tr><td colspan="3">No training records yet.</td></tr>';
+
+$("attendanceTable").innerHTML=attendance.map(a=>`<tr><td>${safe(a.name)}</td><td>${safe(a.event)}</td><td>${safe(a.status)}</td><td>${safe(a.date)}</td></tr>`).join("")||'<tr><td colspan="4">No attendance records yet.</td></tr>';
+
+$("announcementList").innerHTML=announcements.map(a=>`<div class="card"><h3>${safe(a.title)}</h3><p>${safe(a.message)}</p><span class="tag goldtag">${safe(a.date)}</span></div>`).join("")||'<div class="card"><p>No announcements have been published.</p></div>';
+
+$("memberAttendance").innerHTML=attendance.length?attendance.map(a=>`<p>${safe(a.event)} — ${safe(a.status)} (${safe(a.date)})</p>`).join(""):"No attendance records in this demo.";
+
+["promotionPerson","trainingPerson","attendancePerson"].forEach(fillSelect);
+}
+
+function exportReport(){
+const rows=[["Name","Service Number","Rank","Department"],...people.map(p=>[p.name,p.number,p.rank,p.department])];
+const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+const blob=new Blob([csv],{type:"text/csv"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download="BAF-Demo-Personnel-Report.csv";a.click();
+URL.revokeObjectURL(url);
+}
+
+init();
 </script>
-
 </body>
 </html>
