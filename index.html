@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAF | Command Portal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101722;color:#eee;font-family:Arial,sans-serif}
+header{background:#182536;padding:22px;border-bottom:3px solid #c6a45c}
+header h1{margin:0;color:#e3c477;letter-spacing:2px}
+header p{color:#b6c0cc;font-size:12px}
+main{max-width:900px;margin:auto;padding:20px}
+.card{background:#1b2939;border:1px solid #34465b;border-radius:10px;padding:18px;margin:14px 0}
+h2,h3{color:#e3c477}
+button,select{background:#263b52;color:white;border:1px solid #c6a45c;padding:12px;border-radius:6px;margin:5px;cursor:pointer}
+button:hover{background:#405875}
+input{padding:12px;width:100%;margin:8px 0;background:#101722;color:white;border:1px solid #536579;border-radius:5px}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin:15px 0}
+nav button{flex:1}
+.small{font-size:12px;color:#aab7c5}
+.tag{color:#e3c477;font-weight:bold}
+.hidden{display:none}
+footer{text-align:center;color:#8998a8;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>BAF COMMAND PORTAL</h1>
+<p>BRITISH ARMED FORCES • COMMUNITY ADMINISTRATION</p>
+</header>
+
+<main>
+<section class="card">
+<h2>Welcome to BAF</h2>
+<p>Official community portal for Cadetrals, personnel and High Command.</p>
+<label>Select a demo access level:</label><br>
+<select id="role" onchange="showDashboard()">
+<option value="public">Public Visitor</option>
+<option value="member">Cs – Cadetral</option>
+<option value="nco">Non-Commissioned Officer</option>
+<option value="officer">Commissioned Officer</option>
+<option value="command">General Staff / Supreme Command</option>
+</select>
+<p class="small">Demo access selector only. This is not real Discord verification.</p>
+</section>
+
+<section id="public" class="card">
+<h2>Recruitment Office</h2>
+<p>Interested in joining the BAF community?</p>
+<p>All recruits enter as Cadetrals (Cs).</p>
+<h3>Basic requirements</h3>
+<ul>
+<li>Respect all members.</li>
+<li>Follow BAFMA community regulations.</li>
+<li>Participate in assigned BRM5 training.</li>
+<li>Maintain professional conduct.</li>
+</ul>
+<label>Applicant username</label>
+<input placeholder="Your Roblox username">
+<label>Why do you want to join?</label>
+<input placeholder="Write your reason">
+<button onclick="alert('Demo only: application system is not connected yet.')">Submit Application</button>
+</section>
+
+<section id="member" class="hidden">
+<div class="card">
+<h2>Cadetral Dashboard</h2>
+<p>Welcome to the BAF personnel portal.</p>
+<p>Status: <span class="tag">Cadetral (Cs)</span></p>
+</div>
+<div class="card">
+<h3>Training Progress</h3>
+<ul>
+<li>BAFMA Induction — Pending</li>
+<li>Hard Examination — Pending</li>
+<li>Foundation Training — Pending</li>
+<li>CQB Game Session — Pending</li>
+<li>CQC Game Session — Pending</li>
+<li>Final Assessment — Pending</li>
+</ul>
+<p class="small">Training activities are fictional BRM5 community sessions.</p>
+</div>
+<div class="card">
+<h3>Member Documents</h3>
+<p>BAFMA — Member Act</p>
+<p>BAF Code of Conduct</p>
+<p>Cadetral Handbook</p>
+</div>
+</section>
+
+<section id="staff" class="hidden">
+<div class="card">
+<h2>Staff Dashboard</h2>
+<p>Personnel administration and training oversight.</p>
+<h3>Staff responsibilities</h3>
+<ul>
+<li>Review training attendance.</li>
+<li>Maintain personnel records.</li>
+<li>Assist Cadetrals.</li>
+<li>Submit reports to High Command.</li>
+</ul>
+</div>
+</section>
+
+<section id="command" class="hidden">
+<div class="card">
+<h2>High Command Dashboard</h2>
+<p class="tag">COMMAND ACCESS — DEMO</p>
+<h3>Command Departments</h3>
+<ul>
+<li>Supreme Command</li>
+<li>General Staff</li>
+<li>Operations Directorate</li>
+<li>Intelligence Directorate</li>
+<li>Personnel Administration</li>
+</ul>
+</div>
+<div class="card">
+<h3>Personnel Administration</h3>
+<p>Applications received: Sample data</p>
+<p>Active Cadetrals: Sample data</p>
+<p>Training records: Sample data</p>
+<button onclick="alert('Demo only: application review is not connected.')">Review Applications</button>
+</div>
+<div class="card">
+<h3>Command Announcements</h3>
+<input id="announcement" placeholder="Write a draft announcement">
+<button onclick="alert('Draft: '+document.getElementById('announcement').value)">Preview Draft</button>
+</div>
+</section>
+
+<footer>
+BAF COMMAND PORTAL • FICTIONAL BRM5 COMMUNITY PROJECT<br>
+Demo version — no real authentication or stored records.
+</footer>
+</main>
+
+<script>
+function showDashboard(){
+const role=document.getElementById('role').value;
+['public','member','staff','command'].forEach(id=>{
+document.getElementById(id).classList.add('hidden');
+});
+if(role==='public')document.getElementById('public').classList.remove('hidden');
+if(role==='member')document.getElementById('member').classList.remove('hidden');
+if(role==='nco'||role==='officer')document.getElementById('staff').classList.remove('hidden');
+if(role==='command')document.getElementById('command').classList.remove('hidden');
+}
+showDashboard();
+</script>
+</body>
+</html>
