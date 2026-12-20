@@ -3,152 +3,738 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c2c">
 <title>BAF | Command Portal</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101722;color:#eee;font-family:Arial,sans-serif}
-header{background:#182536;padding:22px;border-bottom:3px solid #c6a45c}
-header h1{margin:0;color:#e3c477;letter-spacing:2px}
-header p{color:#b6c0cc;font-size:12px}
-main{max-width:900px;margin:auto;padding:20px}
-.card{background:#1b2939;border:1px solid #34465b;border-radius:10px;padding:18px;margin:14px 0}
-h2,h3{color:#e3c477}
-button,select{background:#263b52;color:white;border:1px solid #c6a45c;padding:12px;border-radius:6px;margin:5px;cursor:pointer}
-button:hover{background:#405875}
-input{padding:12px;width:100%;margin:8px 0;background:#101722;color:white;border:1px solid #536579;border-radius:5px}
-nav{display:flex;flex-wrap:wrap;gap:5px;margin:15px 0}
-nav button{flex:1}
-.small{font-size:12px;color:#aab7c5}
-.tag{color:#e3c477;font-weight:bold}
-.hidden{display:none}
-footer{text-align:center;color:#8998a8;padding:25px;font-size:12px}
+:root {
+  --navy:#101c2c;
+  --navy2:#192b40;
+  --navy3:#243b54;
+  --red:#a52b35;
+  --gold:#c7a45b;
+  --white:#f4f3ef;
+  --muted:#aab6c3;
+  --line:#35475b;
+  --green:#668e75;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#edf0f3;
+  color:#202d3b;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+button,input,select,textarea { font:inherit; }
+
+.topbar {
+  background:var(--navy);
+  color:white;
+  padding:17px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:4px solid var(--gold);
+  gap:12px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.crest {
+  width:43px;
+  height:43px;
+  border:2px solid var(--gold);
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-weight:bold;
+  font-size:19px;
+}
+
+.brand h1 {
+  font-family:Georgia,serif;
+  font-size:18px;
+  letter-spacing:2px;
+  margin:0;
+}
+
+.brand p {
+  font-size:9px;
+  letter-spacing:2px;
+  color:#d1d8df;
+  margin:5px 0 0;
+}
+
+.top-status {
+  font-size:10px;
+  color:#e8d5a8;
+  text-align:right;
+}
+
+.layout {
+  display:flex;
+  min-height:calc(100vh - 81px);
+}
+
+.sidebar {
+  width:235px;
+  background:var(--navy);
+  color:white;
+  padding:20px 13px;
+  flex-shrink:0;
+}
+
+.side-label {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+  padding:13px 10px 8px;
+}
+
+.nav-btn {
+  width:100%;
+  border:0;
+  color:#dce3ea;
+  background:transparent;
+  padding:12px 11px;
+  margin:2px 0;
+  border-radius:4px;
+  text-align:left;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background:var(--navy3);
+  color:white;
+  border-left:3px solid var(--gold);
+}
+
+.sidebar-footer {
+  margin-top:30px;
+  padding:14px 10px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+}
+
+.content {
+  flex:1;
+  min-width:0;
+  padding:27px;
+}
+
+.page-heading {
+  border-bottom:1px solid #cdd3d9;
+  padding-bottom:17px;
+  margin-bottom:22px;
+}
+
+.eyebrow {
+  color:var(--red);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.page-heading h2 {
+  font-family:Georgia,serif;
+  font-size:27px;
+  color:var(--navy);
+  margin:7px 0;
+}
+
+.page-heading p {
+  font-size:13px;
+  color:#687687;
+  margin:0;
+}
+
+.banner {
+  background:var(--navy);
+  color:white;
+  padding:22px;
+  border-left:5px solid var(--gold);
+  margin-bottom:20px;
+}
+
+.banner h2 {
+  color:#e7cb8d;
+  font-family:Georgia,serif;
+  margin:0 0 8px;
+}
+
+.banner p {
+  color:#d3dbe4;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+
+.card {
+  background:white;
+  border:1px solid #d9dee3;
+  border-radius:5px;
+  padding:18px;
+  margin-bottom:15px;
+  box-shadow:0 2px 7px #182b4010;
+}
+
+.card h3 {
+  color:var(--navy);
+  font-family:Georgia,serif;
+  margin:0 0 12px;
+  font-size:17px;
+}
+
+.card p {
+  font-size:13px;
+  color:#637080;
+  line-height:1.6;
+}
+
+.stat-label {
+  color:#687687;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.stat-value {
+  color:var(--navy);
+  font-size:26px;
+  font-weight:bold;
+  margin-top:9px;
+}
+
+.gold-line {
+  width:38px;
+  height:3px;
+  background:var(--gold);
+  margin-top:12px;
+}
+
+.section-title {
+  color:var(--navy);
+  font-family:Georgia,serif;
+  border-bottom:1px solid #d5dbe0;
+  padding-bottom:9px;
+  margin:25px 0 15px;
+}
+
+.btn {
+  border:0;
+  background:var(--navy);
+  color:white;
+  padding:11px 15px;
+  border-radius:3px;
+  cursor:pointer;
+  font-size:12px;
+  margin:4px 3px 4px 0;
+}
+
+.btn:hover { background:var(--navy3); }
+
+.btn-red { background:var(--red); }
+.btn-gold { background:#a48343; }
+
+input,select,textarea {
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:8px 0 13px;
+  border:1px solid #ccd3db;
+  background:#fff;
+  border-radius:3px;
+  color:#202d3b;
+}
+
+label {
+  font-size:12px;
+  color:#405064;
+  font-weight:bold;
+}
+
+ul {
+  padding-left:20px;
+  color:#566578;
+  font-size:13px;
+  line-height:1.9;
+}
+
+.table-wrap { overflow-x:auto; }
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+  min-width:440px;
+}
+
+th {
+  background:var(--navy);
+  color:white;
+  text-align:left;
+  padding:12px;
+}
+
+td {
+  border-bottom:1px solid #e0e4e8;
+  padding:12px;
+  color:#47586b;
+}
+
+.tag {
+  display:inline-block;
+  padding:5px 8px;
+  background:#e9edf1;
+  color:var(--navy);
+  font-size:10px;
+  border-radius:3px;
+  font-weight:bold;
+}
+
+.tag-gold {
+  background:#f3ead7;
+  color:#85662f;
+}
+
+.tag-red {
+  background:#f5e3e4;
+  color:#942a35;
+}
+
+.notice {
+  background:#f5f0e4;
+  border-left:4px solid var(--gold);
+  padding:13px;
+  font-size:12px;
+  color:#655536;
+  line-height:1.6;
+  margin:15px 0;
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+.footer {
+  margin-top:35px;
+  padding-top:16px;
+  border-top:1px solid #cdd3d9;
+  color:#85909c;
+  font-size:10px;
+  line-height:1.8;
+  text-align:center;
+}
+
+.mobile-menu {
+  display:none;
+  background:var(--red);
+  color:white;
+  border:0;
+  padding:9px 13px;
+  border-radius:3px;
+}
+
+@media(max-width:750px) {
+  .layout { display:block; }
+  .sidebar {
+    display:none;
+    width:100%;
+  }
+  .sidebar.open { display:block; }
+  .content { padding:17px; }
+  .grid { grid-template-columns:1fr 1fr; }
+  .mobile-menu { display:block; }
+  .topbar { padding:13px; }
+  .brand h1 { font-size:15px; }
+  .brand p { font-size:8px; }
+  .top-status { display:none; }
+  .page-heading h2 { font-size:23px; }
+}
+
+@media(max-width:420px) {
+  .grid { grid-template-columns:1fr; }
+}
 </style>
 </head>
+
 <body>
-<header>
-<h1>BAF COMMAND PORTAL</h1>
-<p>BRITISH ARMED FORCES • COMMUNITY ADMINISTRATION</p>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="crest">BAF</div>
+    <div>
+      <h1>BRITISH ARMED FORCES</h1>
+      <p>COMMAND & PERSONNEL ADMINISTRATION</p>
+    </div>
+  </div>
+  <div class="top-status">
+    COMMAND PORTAL<br>COMMUNITY DEMONSTRATION
+  </div>
 </header>
 
-<main>
-<section class="card">
-<h2>Welcome to BAF</h2>
-<p>Official community portal for Cadetrals, personnel and High Command.</p>
-<label>Select a demo access level:</label><br>
-<select id="role" onchange="showDashboard()">
-<option value="public">Public Visitor</option>
-<option value="member">Cs – Cadetral</option>
-<option value="nco">Non-Commissioned Officer</option>
-<option value="officer">Commissioned Officer</option>
-<option value="command">General Staff / Supreme Command</option>
-</select>
-<p class="small">Demo access selector only. This is not real Discord verification.</p>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <div class="side-label">MAIN OFFICE</div>
+  <button class="nav-btn active" onclick="navigate('overview',this)">▣ &nbsp; Overview</button>
+  <button class="nav-btn" onclick="navigate('profile',this)">♙ &nbsp; Personnel Profile</button>
+  <button class="nav-btn" onclick="navigate('training',this)">▤ &nbsp; Training Records</button>
+  <button class="nav-btn" onclick="navigate('attendance',this)">◷ &nbsp; Attendance</button>
+
+  <div class="side-label">ADMINISTRATION</div>
+  <button class="nav-btn" onclick="navigate('documents',this)">▣ &nbsp; BAFMA & Documents</button>
+  <button class="nav-btn" onclick="navigate('announcements',this)">▤ &nbsp; Announcements</button>
+
+  <div class="side-label">COMMAND OFFICE</div>
+  <button class="nav-btn" onclick="navigate('personnel',this)">♧ &nbsp; Personnel Roster</button>
+  <button class="nav-btn" onclick="navigate('applications',this)">▧ &nbsp; Applications</button>
+  <button class="nav-btn" onclick="navigate('reports',this)">▤ &nbsp; Reports</button>
+
+  <div class="sidebar-footer">
+    BRITISH ARMED FORCES<br>
+    Personnel Administration<br><br>
+    Version 2.0 — Demo
+  </div>
+</aside>
+
+<main class="content">
+
+<button class="mobile-menu" onclick="toggleMenu()">☰ MENU</button>
+
+<div class="card">
+  <label>DEMO ACCESS SELECTOR</label>
+  <select id="role" onchange="changeRole()">
+    <option value="public">Public Visitor</option>
+    <option value="member">Cs — Cadetral</option>
+    <option value="nco">Non-Commissioned Officer</option>
+    <option value="officer">Commissioned Officer</option>
+    <option value="command">General Staff / Supreme Command</option>
+  </select>
+  <p style="font-size:10px">Demonstration only. This selector does not verify Discord roles or provide secure access.</p>
+</div>
+
+<section class="page active" id="overview">
+  <div class="page-heading">
+    <div class="eyebrow">BAF HEADQUARTERS</div>
+    <h2>Command Overview</h2>
+    <p>Personnel and community administration dashboard.</p>
+  </div>
+
+  <div class="banner">
+    <h2>Duty, Honour & Service</h2>
+    <p>Welcome to the British Armed Forces Command Portal. This platform is designed for personnel administration, community coordination and training records within the BAF BRM5 community.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="stat-label">Personnel</div>
+      <div class="stat-value">DEMO</div>
+      <div class="gold-line"></div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Training Status</div>
+      <div class="stat-value">ACTIVE</div>
+      <div class="gold-line"></div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Administration</div>
+      <div class="stat-value">ONLINE</div>
+      <div class="gold-line"></div>
+    </div>
+  </div>
+
+  <h3 class="section-title">Headquarters Notice</h3>
+  <div class="notice">
+    All Cadetrals and personnel are expected to observe the BAFMA, follow community regulations and maintain professional conduct.
+  </div>
+
+  <div class="card">
+    <h3>Community Information</h3>
+    <p><b>Organisation:</b> British Armed Forces</p>
+    <p><b>Environment:</b> Roblox — Blackhawk Rescue Mission 5</p>
+    <p><b>Personnel designation:</b> Cadetral (Cs)</p>
+    <p><b>Portal status:</b> Demonstration version</p>
+  </div>
 </section>
 
-<section id="public" class="card">
-<h2>Recruitment Office</h2>
-<p>Interested in joining the BAF community?</p>
-<p>All recruits enter as Cadetrals (Cs).</p>
-<h3>Basic requirements</h3>
-<ul>
-<li>Respect all members.</li>
-<li>Follow BAFMA community regulations.</li>
-<li>Participate in assigned BRM5 training.</li>
-<li>Maintain professional conduct.</li>
-</ul>
-<label>Applicant username</label>
-<input placeholder="Your Roblox username">
-<label>Why do you want to join?</label>
-<input placeholder="Write your reason">
-<button onclick="alert('Demo only: application system is not connected yet.')">Submit Application</button>
+<section class="page" id="profile">
+  <div class="page-heading">
+    <div class="eyebrow">PERSONNEL OFFICE</div>
+    <h2>Personnel Profile</h2>
+    <p>Individual service information and administrative details.</p>
+  </div>
+
+  <div class="card">
+    <h3>Personnel Record — Sample</h3>
+    <p><b>Designation:</b> Cs — Cadetral</p>
+    <p><b>Service Number:</b> DEMO-0001</p>
+    <p><b>Department:</b> General Personnel</p>
+    <p><b>Current Status:</b> <span class="tag tag-gold">Pending Assessment</span></p>
+    <p><b>Discord Account:</b> Not connected</p>
+  </div>
+  <div class="notice">Sample information only. Real personnel records require a secure database and authenticated access.</div>
 </section>
 
-<section id="member" class="hidden">
-<div class="card">
-<h2>Cadetral Dashboard</h2>
-<p>Welcome to the BAF personnel portal.</p>
-<p>Status: <span class="tag">Cadetral (Cs)</span></p>
-</div>
-<div class="card">
-<h3>Training Progress</h3>
-<ul>
-<li>BAFMA Induction — Pending</li>
-<li>Hard Examination — Pending</li>
-<li>Foundation Training — Pending</li>
-<li>CQB Game Session — Pending</li>
-<li>CQC Game Session — Pending</li>
-<li>Final Assessment — Pending</li>
-</ul>
-<p class="small">Training activities are fictional BRM5 community sessions.</p>
-</div>
-<div class="card">
-<h3>Member Documents</h3>
-<p>BAFMA — Member Act</p>
-<p>BAF Code of Conduct</p>
-<p>Cadetral Handbook</p>
-</div>
+<section class="page" id="training">
+  <div class="page-heading">
+    <div class="eyebrow">TRAINING WING</div>
+    <h2>Training Records</h2>
+    <p>BRM5 community training and assessment administration.</p>
+  </div>
+
+  <div class="card">
+    <h3>Cadetral Training Path</h3>
+    <table>
+      <tr><th>Training Stage</th><th>Status</th></tr>
+      <tr><td>BAFMA Induction</td><td><span class="tag">Pending</span></td></tr>
+      <tr><td>Hard Examination</td><td><span class="tag">Pending</span></td></tr>
+      <tr><td>Foundation Training</td><td><span class="tag">Pending</span></td></tr>
+      <tr><td>CQB Game Session</td><td><span class="tag">Pending</span></td></tr>
+      <tr><td>CQC Game Session</td><td><span class="tag">Pending</span></td></tr>
+      <tr><td>Field Exercise</td><td><span class="tag">Pending</span></td></tr>
+      <tr><td>Final Assessment</td><td><span class="tag">Pending</span></td></tr>
+    </table>
+    <p class="small">CQB and CQC refer to fictional BRM5 gameplay sessions.</p>
+  </div>
 </section>
 
-<section id="staff" class="hidden">
-<div class="card">
-<h2>Staff Dashboard</h2>
-<p>Personnel administration and training oversight.</p>
-<h3>Staff responsibilities</h3>
-<ul>
-<li>Review training attendance.</li>
-<li>Maintain personnel records.</li>
-<li>Assist Cadetrals.</li>
-<li>Submit reports to High Command.</li>
-</ul>
-</div>
+<section class="page" id="attendance">
+  <div class="page-heading">
+    <div class="eyebrow">PERSONNEL OFFICE</div>
+    <h2>Attendance Register</h2>
+    <p>Training participation and attendance administration.</p>
+  </div>
+  <div class="card">
+    <h3>Attendance Record — Example</h3>
+    <p>Candidate: Rec. Carter</p>
+    <p>Training: Basic Training</p>
+    <p>Date: 26-05-08</p>
+    <p>Status: <span class="tag tag-gold">Sample Record</span></p>
+  </div>
 </section>
 
-<section id="command" class="hidden">
-<div class="card">
-<h2>High Command Dashboard</h2>
-<p class="tag">COMMAND ACCESS — DEMO</p>
-<h3>Command Departments</h3>
-<ul>
-<li>Supreme Command</li>
-<li>General Staff</li>
-<li>Operations Directorate</li>
-<li>Intelligence Directorate</li>
-<li>Personnel Administration</li>
-</ul>
-</div>
-<div class="card">
-<h3>Personnel Administration</h3>
-<p>Applications received: Sample data</p>
-<p>Active Cadetrals: Sample data</p>
-<p>Training records: Sample data</p>
-<button onclick="alert('Demo only: application review is not connected.')">Review Applications</button>
-</div>
-<div class="card">
-<h3>Command Announcements</h3>
-<input id="announcement" placeholder="Write a draft announcement">
-<button onclick="alert('Draft: '+document.getElementById('announcement').value)">Preview Draft</button>
-</div>
+<section class="page" id="documents">
+  <div class="page-heading">
+    <div class="eyebrow">REGULATIONS & GOVERNANCE</div>
+    <h2>BAFMA & Documents</h2>
+    <p>Community rules, standards and administrative publications.</p>
+  </div>
+  <div class="card">
+    <h3>Available Publications</h3>
+    <ul>
+      <li>British Armed Forces Member Act (BAFMA)</li>
+      <li>BAF Code of Conduct</li>
+      <li>Cadetral Handbook</li>
+      <li>Training Wing Regulations</li>
+      <li>Personnel Administration Procedures</li>
+      <li>Promotion and Assessment Guidelines</li>
+    </ul>
+    <span class="tag tag-gold">Document directory — Demo</span>
+  </div>
 </section>
 
-<footer>
-BAF COMMAND PORTAL • FICTIONAL BRM5 COMMUNITY PROJECT<br>
-Demo version — no real authentication or stored records.
-</footer>
+<section class="page" id="announcements">
+  <div class="page-heading">
+    <div class="eyebrow">PUBLICATIONS OFFICE</div>
+    <h2>Announcements</h2>
+    <p>Community notices and headquarters communications.</p>
+  </div>
+  <div class="card">
+    <h3>Headquarters Notice</h3>
+    <p>Personnel are reminded to follow their assigned schedules and maintain attendance records.</p>
+    <span class="tag">Sample Announcement</span>
+  </div>
+</section>
+
+<section class="page" id="personnel">
+  <div class="page-heading">
+    <div class="eyebrow">COMMAND ADMINISTRATION</div>
+    <h2>Personnel Roster</h2>
+    <p>Organisational rank and personnel structure.</p>
+  </div>
+  <div class="card">
+    <h3>BAF Rank Establishment</h3>
+    <ul>
+      <li><b>SUPREME COMMAND</b>
+        <ul>
+          <li>Supreme Commander</li>
+          <li>Commanding General</li>
+          <li>Deputy Commanding General</li>
+        </ul>
+      </li>
+      <li><b>GENERAL STAFF</b>
+        <ul>
+          <li>Chief of Staff</li>
+          <li>Director of Operations</li>
+          <li>Director of Intelligence</li>
+        </ul>
+      </li>
+      <li><b>COMMISSIONED OFFICERS</b>
+        <ul>
+          <li>General</li>
+          <li>Lieutenant General</li>
+          <li>Major General</li>
+          <li>Brigadier</li>
+          <li>Colonel</li>
+          <li>Lieutenant Colonel</li>
+          <li>Major</li>
+          <li>Captain</li>
+          <li>Lieutenant</li>
+          <li>Second Lieutenant</li>
+        </ul>
+      </li>
+      <li><b>NON-COMMISSIONED OFFICERS</b>
+        <ul>
+          <li>Regimental Sergeant Major</li>
+          <li>Colour Sergeant</li>
+          <li>Staff Sergeant</li>
+          <li>Sergeant</li>
+          <li>Corporal</li>
+          <li>Lance Corporal</li>
+        </ul>
+      </li>
+      <li><b>ENLISTED PERSONNEL</b>
+        <ul>
+          <li>Private</li>
+          <li>Recruit</li>
+        </ul>
+      </li>
+      <li><b>EXTERNAL PERSONNEL</b>
+        <ul>
+          <li>Allied Personnel</li>
+          <li>Contractors</li>
+          <li>Visitors</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="page" id="applications">
+  <div class="page-heading">
+    <div class="eyebrow">RECRUITMENT OFFICE</div>
+    <h2>Applications</h2>
+    <p>Cadetral recruitment administration.</p>
+  </div>
+  <div class="card">
+    <h3>Recruitment Application — Preview</h3>
+    <label>Roblox Username</label>
+    <input id="appName" placeholder="Enter username">
+    <label>Discord Username</label>
+    <input id="appDiscord" placeholder="Enter Discord username">
+    <label>Why do you wish to join BAF?</label>
+    <textarea id="appReason" rows="4" placeholder="Write your application statement"></textarea>
+    <button class="btn" onclick="previewApplication()">Preview Application</button>
+    <div id="appResult"></div>
+    <div class="notice">Demo only: this form does not transmit or save applications.</div>
+  </div>
+</section>
+
+<section class="page" id="reports">
+  <div class="page-heading">
+    <div class="eyebrow">HEADQUARTERS</div>
+    <h2>Administrative Reports</h2>
+    <p>Internal reporting and administrative overview.</p>
+  </div>
+  <div class="card">
+    <h3>Report Categories</h3>
+    <ul>
+      <li>Personnel Administration</li>
+      <li>Training Wing Reports</li>
+      <li>Attendance Reports</li>
+      <li>Recruitment Reports</li>
+      <li>Command Review Reports</li>
+    </ul>
+    <div class="notice">No actual reports are stored in this demonstration.</div>
+  </div>
+</section>
+
+<div class="footer">
+  BRITISH ARMED FORCES — COMMAND PORTAL<br>
+  FICTIONAL ROBLOX BRM5 COMMUNITY PROJECT<br>
+  DEMONSTRATION SOFTWARE • NOT AN OFFICIAL GOVERNMENT OR MILITARY WEBSITE
+</div>
+
 </main>
+</div>
 
 <script>
-function showDashboard(){
-const role=document.getElementById('role').value;
-['public','member','staff','command'].forEach(id=>{
-document.getElementById(id).classList.add('hidden');
-});
-if(role==='public')document.getElementById('public').classList.remove('hidden');
-if(role==='member')document.getElementById('member').classList.remove('hidden');
-if(role==='nco'||role==='officer')document.getElementById('staff').classList.remove('hidden');
-if(role==='command')document.getElementById('command').classList.remove('hidden');
+function navigate(id,button) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const target=document.getElementById(id);
+  if(target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+
+  document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-showDashboard();
+
+function toggleMenu() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function changeRole() {
+  const role=document.getElementById('role').value;
+  const buttons=document.querySelectorAll('.nav-btn');
+
+  buttons.forEach(b=>b.style.display='block');
+
+  if(role==='public') {
+    buttons.forEach((b,i)=>b.style.display=i===0||i===4||i===5?'block':'none');
+    navigate('overview',buttons[0]);
+  } else if(role==='member') {
+    buttons.forEach((b,i)=>b.style.display=i<=5?'block':'none');
+    navigate('profile',buttons[1]);
+  } else if(role==='nco'||role==='officer') {
+    buttons.forEach((b,i)=>b.style.display=i<=6?'block':'none');
+    navigate('training',buttons[2]);
+  } else {
+    navigate('overview',buttons[0]);
+  }
+}
+
+function previewApplication() {
+  const name=document.getElementById('appName').value.trim();
+  const discord=document.getElementById('appDiscord').value.trim();
+  const reason=document.getElementById('appReason').value.trim();
+
+  if(!name||!discord||!reason) {
+    alert('Please complete all fields for the preview.');
+    return;
+  }
+
+  document.getElementById('appResult').innerHTML=
+    '<div class="notice"><b>Application Preview</b><br>Roblox: '+
+    escapeText(name)+'<br>Discord: '+escapeText(discord)+
+    '<br>Reason: '+escapeText(reason)+
+    '<br><br>Demo preview only. Not submitted.</div>';
+}
+
+function escapeText(value) {
+  return value.replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
 </script>
+
 </body>
 </html>
